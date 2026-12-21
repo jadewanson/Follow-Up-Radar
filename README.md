@@ -10,6 +10,10 @@ See [the restoration notes](docs/RESTORATION.md) for source and exclusions. The 
 
 Work is tracked in GitHub Issues; see [the issue workflow](docs/WORK_TRACKING.md).
 
+## CI
+
+All GitHub Actions jobs run only on self-hosted Linux runners. GitHub-hosted runner labels are forbidden; the `runner-policy` job runs a planted-negative selftest and checks every workflow before the backend and web jobs.
+
 ## Repository map
 
 | Path | Responsibility |

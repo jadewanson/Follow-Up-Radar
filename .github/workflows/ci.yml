@@ -5,8 +5,18 @@ on:
   pull_request:
 
 jobs:
+  runner-policy:
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prove self-hosted workflow policy rejects GitHub-hosted runners
+        run: python3 .github/scripts/verify_linux_self_hosted_workflows.py --selftest
+      - name: Verify all workflows use Linux self-hosted runners only
+        run: python3 .github/scripts/verify_linux_self_hosted_workflows.py
+
   backend:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     services:
       postgres:
         image: postgres:16-alpine
@@ -63,7 +73,7 @@ jobs:
         run: pytest -q
 
   web:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     defaults:
       run:
         working-directory: web
